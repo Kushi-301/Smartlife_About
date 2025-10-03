@@ -1,13 +1,810 @@
-body {
+/* index.css — core styles extracted & adapted from original HTML (react_code.pdf)
+   Note: Cleaned for React project usage. Adjust paths and add missing parts as needed.
+*/
+
+/* Global resets */
+body, html {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
+  font-family: Lato, Arial, sans-serif;
+  color: #333;
+  background: #fff;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+a {
+  color: #0066cc;
+  text-decoration: none;
 }
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3, h4, h5 {
+  margin: 0 0 0.5em 0;
+  font-weight: 700;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* Header */
+.site-header {
+  background: #f8f8f8;
+  border-bottom: 1px solid #ddd;
+  padding: 1rem 0;
+}
+.site-header .site-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.site-header .menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-header .menu li {
+  margin-left: 1.5rem;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.hero-content {
+  flex: 1 1 50%;
+  padding: 1rem;
+}
+.hero-media {
+  flex: 1 1 45%;
+  padding: 1rem;
+}
+.hero h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.hero .btn-primary {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: #0073e6;
+  color: #fff;
+  border-radius: 6px;
+  margin-top: 1rem;
+}
+.hero .btn-primary:hover {
+  background: #005bb5;
+}
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.stat-card {
+  background: #fafafa;
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.stat-number {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #0073e6;
+}
+.stat-label {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+
+/* Cards */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+}
+.card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+}
+.card-body {
+  padding: 1rem;
+}
+.card-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.card-text {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.card-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: #0073e6;
+  font-weight: 600;
+}
+
+/* Awards */
+.awards-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 1.5rem;
+}
+.awards-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+/* Testimonials */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.testimonial {
+  background: #fafafa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.testimonial footer {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Contact */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 600px;
+}
+.contact-form input,
+.contact-form textarea {
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+.contact-form button {
+  align-self: flex-start;
+  padding: 0.75rem 1.5rem;
+  background: #0073e6;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.contact-form button:hover {
+  background: #005bb5;
+}
+
+/* Footer */
+.site-footer {
+  background: #f8f8f8;
+  border-top: 1px solid #ddd;
+  padding: 1.5rem 0;
+  margin-top: 3rem;
+}
+.site-footer .footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+.hero-content {
+  text-align: center;       /* center the text */
+  max-width: 1000px;         /* narrower column for better readability */
+  margin: 0 auto;           /* center the block horizontally */
+}
+
+.hero-content p {
+  font-size: 1.1rem;        /* slightly bigger text */
+  line-height: 1.8;         /* more space between lines */
+  margin-bottom: 1.5rem;    /* space between paragraphs */
+  text-align: justify;       /* makes text edges uniform left & right */
+  text-justify: inter-word;  /* improves spacing between words */
+}
+
+
+.hero-content h1 {
+  text-align: center;       /* ensure heading is centered */
+  margin-bottom: 1rem;
+}
+
+.hero-content h3 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.header-title {
+  text-align: left;       /* center horizontally */
+  margin-top: 3.5rem;         /* space below the nav */
+}
+
+.header-title h1 {
+  font-size: 2rem;          /* adjust size as needed */
+  font-weight: 700;
+  color: #333;              /* text color */
+  margin: 0;
+}
+.awards-overview {
+  margin: 4rem auto;
+}
+
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  align-items: stretch;       /* ensures all cards are equal height */
+}
+
+.award-card {
+  background: #f0f0f0;   /* closer to image background */
+  padding: 1.5rem;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 100%;
+}
+
+
+.award-card h3 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.award-card.award-img {
+  background: #f0f0f0;   /* same as card background */
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;   /* prevents cropping */
+}
+
+.award-card ul {
+  text-align: left;
+  padding-left: 1rem;
+  margin: 0;
+  flex-grow: 1;               /* fills remaining space for equal heights */
+}
+
+.award-card ul li {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+.support-orgs-section {
+  margin: 4rem auto;
+}
+
+.support-orgs-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.support-orgs-grid img {
+  width: 150px;        /* same width for all images */
+  height: 150px;       /* same height for all images */
+  object-fit: contain;
+  border-radius: 8px;
+}
+.support-orgs-section {
+  margin: 4rem auto;
+}
+
+.support-orgs-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* centers the images */
+  gap: 1.5rem;            /* uniform gap between images */
+}
+
+.support-orgs-grid img {
+  width: 150px;          /* same width for all images */
+  height: 150px;         /* same height for all images */
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.support-orgs-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* centers the images */
+  gap: 1.5rem;            /* uniform gap between images */
+}
+
+.support-orgs-grid img {
+  width: 150px;          /* same width for all images */
+  height: 150px;         /* same height for all images */
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+
+.team-member {
+  flex: 0 0 30%;              /* 3 members per row (~30% width each) */
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Responsive adjustment for smaller screens */
+@media (max-width: 768px) {
+  .team-member {
+    flex: 0 0 45%;            /* 2 per row on tablets */
+  }
+}
+
+@media (max-width: 480px) {
+  .team-member {
+    flex: 0 0 90%;            /* 1 per row on mobile */
+  }
+}
+.board-of-directors {
+  margin-top: 2rem;
+}
+
+.team-subtitle {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.team-member .name {
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.team-member .role {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #555;
+}
+/* ===== TEAM SECTIONS (Advisory, Board of Directors, Founders) ===== */
+.team-section {
+  margin: 4rem auto;
+}
+
+.team-subtitle {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Common grid for all team groups */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 per row */
+  gap: 0.5rem 2rem;  /* row gap + column gap */
+  justify-items: center;  /* center items inside cells */
+  align-items: start;     /* align items from top */
+  text-align: center;
+}
+
+/* Each member block */
+.team-member {
+  min-height: 100px; /* ensures uniform box height even if no role */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.team-member .name {
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.team-member .role {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #555;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 per row on tablets */
+  }
+}
+
+@media (max-width: 480px) {
+  .team-grid {
+    grid-template-columns: 1fr; /* 1 per row on mobile */
+  }
+}
+.highlights-section {
+  margin: 4rem auto;
+  text-align: center;
+}
+
+.highlights-section .section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 videos per row */
+  gap: 1.5rem;
+  justify-items: center;
+}
+
+.highlights-grid iframe {
+  width: 100%;
+  max-width: 400px;  /* uniform size */
+  height: 225px;     /* keeps 16:9 ratio */
+  border-radius: 8px;
+}
+
+/* Force last (7th) video into middle column */
+.highlights-grid .last-video {
+  grid-column-start: 2; /* start at second column */
+  grid-column-end: 3;   /* end at third column */
+}
+.support-orgs-carousel {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.carousel-track {
+  display: flex;
+  width: max-content;
+  animation: scroll 30s linear infinite;  /* 👈 same duration everywhere */
+}
+
+.carousel-track img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;   /* so they don’t crop */
+  margin: 0 10px;        /* space between images */
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%); /* scrolls half of the duplicated set */
+  }
+}
+
+
+/* Optional: hover pause */
+.support-orgs-carousel:hover .carousel-track {
+  animation-play-state: paused;
+}
+
+/* Section titles */
+.section-title {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.section-subtitle {
+  font-size: 1.25rem;
+  text-align: center;
+  margin: 1.5rem 0;
+  font-weight: 600;
+}
+.award-card ul {
+  text-align: left;
+  padding-left: 1rem;
+  margin-top: 1rem; /* space between image and bullet points */
+  flex-grow: 1;
+}
+.award-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;  /* aligns content to top, removes extra space */
+  height: auto;                 /* let the content define the height */
+  padding: 1rem;                /* keep padding if needed */
+}
+
+.award-card ul {
+  margin-top: 0.5rem;           /* adjust spacing above bullets */
+  margin-bottom: 0;             /* remove default bottom margin */
+  padding-left: 1rem;           /* keep bullet indent */
+}
+/* Center paragraph text inside Programs cards */
+.cards-grid .card-body p {
+  text-align: center;
+}
+.cards-grid .card-body h3 {
+  text-align: center;
+}
+
+
+.cards-grid .card-img {
+  margin-top: 1rem;   /* adjust value as needed */
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+}
+/* Make the brand (logo) a flex container for alignment */
+.site-header .brand {
+  display: flex;
+  align-items: left;   /* vertically center by default */
+  padding-top: 0rem;   /* move logo slightly up */
+  padding-right: 0rem; /* shift logo slightly to the right */
+}
+
+/* Logo image styling */
+.site-header .brand img.logo {
+  height: 100px;          /* adjust size */
+  width: auto;           /* preserve aspect ratio */
+  display: block;
+  transform: translateY(-5px) translateX(5px); /* fine-tune position */
+}
+
+/* Nav menu styling */
+.site-header .menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 1.5rem;           /* space between menu items */
+}
+
+/* Adjust vertical alignment of menu items to match logo */
+.site-header .menu li a {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .site-header .menu {
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header .menu li {
+    margin-left: 0; /* stack menu items vertically */
+  }
+}
+.header-title {
+  text-align: left;
+  margin-top: 3.5rem;   /* existing top spacing */
+  margin-left: 2rem;     /* added to move slightly right */
+}
+.site-header {
+  background: #034f9b;   /* blue background */
+  color: #fff;           /* text color white for contrast */
+  border-bottom: none;   /* remove border or make subtle if needed */
+  padding: 1rem 0;
+}
+.site-header a {
+  color: #fff;           /* white links in header */
+}
+
+.site-header a:hover {
+  color: #cce6ff;        /* lighter blue on hover */
+  text-decoration: none;  /* optional, cleaner look */
+}
+
+/* ABOUT US heading */
+.header-title h1 {
+  color: #fff;           /* white text for ABOUT US */
+}
+.site-footer {
+  background:#034f9b;   /* same blue as header */
+  color: #fff;           /* white text */
+  border-top: none;      /* remove top border or keep subtle if you want */
+  padding: 1.5rem 0;
+  margin-top: 3rem;
+}
+
+.site-footer .footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+.site-footer a {
+  color: #fff;           /* white links */
+  text-decoration: none;
+  margin-left: 1rem;
+}
+
+.site-footer a:hover {
+  color: #cce6ff;        /* lighter blue on hover */
+  text-decoration: underline;
+}
+.site-footer .footer-inner {
+  gap: 1rem;            /* space between items */
+  justify-content: center; /* center on smaller screens */
+}
+
+.section-title {
+  font-size: 2rem;       /* same as Our Awards */
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-family: Lato, sans-serif; /* ensure same font */
+}
+/* ================================
+   Force all section headings to match "Our Awards"
+   ================================ */
+
+/* Programs */
+#programs h2,
+#programs .section-title {
+  font-size: 3rem;       /* match Our Awards */
+  font-weight: 700;
+  line-height: 1.2;        /* ensures height matches visually */
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Support Organizations */
+#support-organizations h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Our Team */
+#our-team h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Highlights */
+.highlights-section .section-title {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+#our-team h4 {
+  font-size: 1.8rem;       /* increased from default */
+  font-weight: 700;         /* bold */
+  text-align: center;
+  margin: 2rem 0 1rem 0;    /* keep previous spacing */
+  color: #555;              /* same color */
+}
+
+#our-team h4 {
+  font-size: 1.8rem;       /* keep increased size */
+  font-weight: 700;
+  text-align: center;
+  color: #555;
+  margin-bottom: 10rem;      /* increased space between heading and names */
+}
+#our-team h4 {
+  margin-bottom: 3rem;
+}
+/* Advisory grid: last row automatically centered */
+#our-team .team-grid.advisory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, max-content));
+  gap: 1rem 2rem;         /* row + column gap */
+  justify-content: center; /* centers only the last row if incomplete */
+}
+/* Founders grid: last row automatically centered */
+#our-team .team-grid.founders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, max-content));
+  gap: 1rem 2rem;         /* row + column gap */
+  justify-content: center; /* centers only the last row if incomplete */
+}
+/* Common team grid */
+.team-grid {
+  display: flex;              /* make it horizontal */
+  flex-wrap: wrap;            /* wrap to next line if too many names */
+  justify-content: center;    /* center align the items */
+  gap: 20px;                  /* spacing between members */
+  margin-top: 20px;           /* spacing above the row */
+}
+
+/* Special case for founders if needed */
+.team-grid.founders {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;   /* keeps last row centered */
+  gap: 20px;
+}
+.team-grid {
+  display: flex !important;       /* force flex layout */
+  flex-wrap: wrap !important;     /* allow multiple rows */
+  justify-content: center !important; /* center items */
+  gap: 20px !important;           /* spacing between names */
+}
+
+.team-member {
+  flex: 0 1 auto;                 /* let items size automatically */
+  text-align: center;             /* keep names centered */
+}
+.team-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 35px !important;   /* same spacing for Advisory + Founders */
+  margin-top: 20px;       /* space above the row */
+}
+
+.team-member {
+  flex: 0 1 auto;
+  text-align: center;
+}
+/* Common section headers */
+.section-heading {
+  text-align: center;
+  font-size: 28px;       /* same size for all */
+  font-weight: bold;
+  color: #034f9b;        
+  margin: 40px 0 20px;   /* spacing above/below */
+}
+/* Team Section Headers: Advisory, Board of Directors, Founders */
+
+/* Team Section Headers: Advisory, Board of Directors, Founders */
+h4.team-heading {
+  text-align: center !important;
+  font-size: 32px !important;   
+  font-weight: bold !important;
+  color: #3a6fa5 !important;   
+  margin: 40px 0 20px !important; 
+  font-family: Lato, sans-serif !important;
+}
+
+
